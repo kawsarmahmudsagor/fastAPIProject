@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MahesvaraBS23
+      POSTGRES_DB: fastapi
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+
+  web:
+    build: .
+    container_name: fastapi-web
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://postgres:MahesvaraBS23@db:5432/fastapi
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app/src:/app/src  # optional: enables live code reloading
+
+volumes:
+  postgres-data:
